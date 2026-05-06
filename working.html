@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>[WIP] Draft Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="harness.css">
+<link rel="stylesheet" href="deck-ui.css">
+<link rel="stylesheet" href="working.css">
+<script src="deck-stage.js" defer></script>
+<script src="deck-ui.js" defer></script>
+</head>
+<body>
+<div class="wip-banner">&#x26A0; WORKING DRAFT — not for production</div>
+
+<deck-stage width="1920" height="1080">
+
+<!-- ─────────── 01 BLANK PAGE ─────────── -->
+<section class="slide" data-label="blank-page">
+  <div class="frame">
+    <div class="deck-footer">
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─────────── 02 ENGINEERING NOTES ─────────── -->
+<section class="slide" data-label="engineering-notes">
+  <div class="frame">
+    <div class="eyebrow"><span class="dot"></span>學習心得 · WHAT I LEARNED</div>
+    <h1 class="slide-title">AI Engineering 演化筆記</h1>
+
+    <div class="en-grid">
+
+      <div class="en-card">
+        <div class="en-era">ERA 01 · ~2023</div>
+        <div class="en-name">Prompt<br>Engineering</div>
+        <div class="en-zh">提示工程</div>
+        <div class="en-divider"></div>
+        <div class="en-q">核心問題</div>
+        <div class="en-ql">怎麼跟 LLM 對話？</div>
+        <div class="en-ans">把問題問得好，讓模型回得準。</div>
+        <div class="en-my-label">我的體會</div>
+        <div class="en-my-text">「問題的品質，決定答案的品質。」</div>
+      </div>
+
+      <div class="en-card current">
+        <div class="en-era">ERA 02 · ~2024–2025</div>
+        <div class="en-name">Context<br>Engineering</div>
+        <div class="en-zh">脈絡工程</div>
+        <div class="en-divider"></div>
+        <div class="en-q">核心問題</div>
+        <div class="en-ql">怎麼控制 LLM 跟我對話？</div>
+        <div class="en-ans">把對的資訊，放進模型看得到的地方。</div>
+        <div class="en-my-label">我的體會</div>
+        <div class="en-my-text">「不只是問，還要管理模型「看見什麼」。」</div>
+      </div>
+
+      <div class="en-card">
+        <div class="en-era">ERA 03 · ~2026+</div>
+        <div class="en-name">Harness<br>Engineering</div>
+        <div class="en-zh">駕馭工程</div>
+        <div class="en-divider"></div>
+        <div class="en-q">核心問題</div>
+        <div class="en-ql">怎麼叫它幫我做事？</div>
+        <div class="en-ans">給它工具、邊界與目標，讓它操作工具幫我完成任務。</div>
+        <div class="en-my-label">我的體會</div>
+        <div class="en-my-text">「從對話者，變成指揮者。」</div>
+      </div>
+
+    </div>
+
+    <div class="takeaway" style="margin-top: 28px; margin-bottom: 72px;">
+      <span class="label">OS 類比</span>
+      <span class="txt">Model <strong>≡ CPU</strong>　Context <strong>≡ RAM</strong>　Harness <strong>≡ OS</strong>　Agent <strong>≡ App</strong>　—— Harness 是讓 AI 能動手做事的那一層。</span>
+    </div>
+
+    <div class="deck-footer">
+      <span>PROMPT · CONTEXT · HARNESS</span>
+      <span>學習心得</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 03 GIT CONCEPTS ─────────── -->
+<section class="slide" data-label="git-concepts">
+  <div class="frame">
+    <div class="eyebrow"><span class="dot"></span>FOR RD · GIT 核心概念</div>
+    <h1 class="slide-title">Git 怎麼運作？七個你每天會用到的術語</h1>
+
+    <div class="gf-bar">
+      <div class="gf-main">
+        <div class="gf-label">開發流程</div>
+        <div class="gf-steps">
+          <div class="gf-step">branch</div>
+          <span class="gf-arr">→</span>
+          <div class="gf-step">commit</div>
+          <span class="gf-arr">→</span>
+          <div class="gf-step">push</div>
+          <span class="gf-arr">→</span>
+          <div class="gf-step">PR</div>
+          <span class="gf-arr">→</span>
+          <div class="gf-step">merge</div>
+        </div>
+      </div>
+      <div class="gf-side">
+        <div class="gf-side-item fetch">↙ fetch　隨時可從遠端取得最新狀態</div>
+        <div class="gf-side-item conflict">⚡ conflict　merge 時若兩人改到同一處，需人工解決</div>
+      </div>
+    </div>
+
+    <div class="git-grid">
+      <div class="git-card">
+        <div class="gc-term">branch</div>
+        <div class="gc-badge">開分支</div>
+        <div class="gc-desc">像「複製一份工作目錄」來開發新功能，不影響主線的穩定版本。完成後再合併回去。</div>
+      </div>
+      <div class="git-card">
+        <div class="gc-term">commit</div>
+        <div class="gc-badge">存檔</div>
+        <div class="gc-desc">把這次的修改記錄下來，像遊戲的「存檔點」，未來可以隨時查看或回到任何一個版本。</div>
+      </div>
+      <div class="git-card">
+        <div class="gc-term">push</div>
+        <div class="gc-badge">上傳</div>
+        <div class="gc-desc">把本機的 commit 上傳到遠端（GitHub 等），讓隊友也能看到你的修改內容。</div>
+      </div>
+      <div class="git-card">
+        <div class="gc-term">fetch</div>
+        <div class="gc-badge">同步資訊</div>
+        <div class="gc-desc">從遠端取得最新版本資訊，但不改動你目前的程式碼。讓你先確認有哪些更新再決定動作。</div>
+      </div>
+      <div class="git-card">
+        <div class="gc-term">PR</div>
+        <div class="gc-badge">申請合併</div>
+        <div class="gc-desc">Pull Request：告訴隊友「我的功能開發完了，請審查並合併進主線」，協作的核心環節。</div>
+      </div>
+      <div class="git-card">
+        <div class="gc-term">merge</div>
+        <div class="gc-badge">合併</div>
+        <div class="gc-desc">把分支的修改合併回主線。通常在 PR 通過審查後執行，完成一個功能的開發週期。</div>
+      </div>
+      <div class="git-card gc-warn">
+        <div class="gc-term">conflict</div>
+        <div class="gc-badge gc-badge-warn">衝突</div>
+        <div class="gc-desc">兩人修改了同一段程式碼，Git 無法自動決定保留哪個版本，需要人工比較並手動解決。</div>
+      </div>
+    </div>
+
+    <div class="deck-footer">
+      <span>BRANCH · COMMIT · PUSH · PR · MERGE</span>
+      <span>FOR RD</span>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+
+<!-- ─────────── Slide Menu (MENU button + overlay) ─────────── -->
+<button class="deck-menu-trigger" type="button" aria-label="開啟投影片選單" title="選單 (M)">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <path d="M2 4h12M2 8h12M2 12h12"/>
+  </svg>
+  <span>Menu</span>
+</button>
+
+<div class="deck-menu" hidden aria-hidden="true">
+  <div class="deck-menu-backdrop"></div>
+  <div class="deck-menu-panel" role="dialog" aria-label="投影片選單" aria-modal="true">
+    <div class="deck-menu-header">
+      <div class="deck-menu-title">投影片選單</div>
+      <span class="deck-menu-count">— / —</span>
+      <button class="deck-menu-close" type="button" aria-label="關閉選單">&times;</button>
+    </div>
+    <div class="deck-menu-grid" role="list"></div>
+    <div class="deck-menu-hint">
+      <span><span class="kbd">M</span>開關選單</span>
+      <span><span class="kbd">Esc</span>關閉</span>
+      <span><span class="kbd">&#x2190;</span><span class="kbd">&#x2192;</span>翻頁</span>
+      <span><span class="kbd">R</span>回到第一頁</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── Draw Tool ─────────── -->
+<canvas id="draw-canvas" aria-hidden="true"></canvas>
+
+<button id="draw-btn" type="button" aria-label="畫筆工具" title="畫筆 (D)">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11 2.5l2.5 2.5L4.5 14H2v-2.5L11 2.5z"/>
+    <path d="M9 4.5l2.5 2.5"/>
+  </svg>
+  <span>Draw</span>
+</button>
+
+<div id="draw-toolbar" aria-label="畫筆工具列" aria-hidden="true">
+  <div class="draw-section-label">筆型</div>
+  <div class="draw-pen-modes">
+    <button class="draw-pen-mode active" data-mode="pen" title="一般畫筆" aria-label="一般畫筆">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 2.5l2.5 2.5L4.5 14H2v-2.5L11 2.5z"/>
+        <path d="M9 4.5l2.5 2.5"/>
+      </svg>
+    </button>
+    <button class="draw-pen-mode" data-mode="highlight" title="螢光筆" aria-label="螢光筆">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="2" width="8" height="5" rx="1.5"/>
+        <path d="M6 7v3l-1.5 4h7L10 10V7"/>
+        <line x1="6" y1="7" x2="10" y2="7"/>
+      </svg>
+    </button>
+  </div>
+  <div class="draw-divider"></div>
+  <div class="draw-section-label">顏色</div>
+  <div class="draw-colors">
+    <button class="draw-color active" data-color="#F04444" style="--c:#F04444" title="紅色" aria-label="紅色"></button>
+    <button class="draw-color" data-color="#FFD600" style="--c:#FFD600" title="黃色" aria-label="黃色"></button>
+    <button class="draw-color" data-color="#4A9EF0" style="--c:#4A9EF0" title="藍色" aria-label="藍色"></button>
+    <button class="draw-color" data-color="#44C97A" style="--c:#44C97A" title="綠色" aria-label="綠色"></button>
+    <button class="draw-color" data-color="#F5F4EF" style="--c:#F5F4EF" title="白色" aria-label="白色"></button>
+    <button class="draw-color" data-color="#111111" style="--c:#111111" title="黑色" aria-label="黑色"></button>
+  </div>
+  <div class="draw-divider"></div>
+  <div class="draw-section-label">粗細</div>
+  <div class="draw-sizes">
+    <button class="draw-size" data-size="3" title="細線" aria-label="細線"><span class="draw-dot" style="width:5px;height:5px"></span></button>
+    <button class="draw-size active" data-size="7" title="中線" aria-label="中線"><span class="draw-dot" style="width:10px;height:10px"></span></button>
+    <button class="draw-size" data-size="16" title="粗線" aria-label="粗線"><span class="draw-dot" style="width:17px;height:17px"></span></button>
+  </div>
+  <div class="draw-divider"></div>
+  <button class="draw-clear" type="button" title="清除畫布" aria-label="清除畫布">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 5h12M5.5 5V3.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V5M6.5 7.5v4M9.5 7.5v4M3 5l.9 8.1a1 1 0 0 0 1 .9h6.2a1 1 0 0 0 1-.9L13 5"/>
+    </svg>
+    <span>清除</span>
+    <span class="draw-clear-key">C</span>
+  </button>
+</div>
+
+<!-- ─────────── PDF Export ─────────── -->
+<button id="pdf-btn" type="button" aria-label="匯出 PDF" title="匯出 PDF (P)">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 2h7l3 3v9H3V2z"/>
+    <path d="M10 2v3h3"/>
+    <path d="M5.5 9.5h5M8 7v5"/>
+  </svg>
+  <span>PDF</span>
+</button>
+
+<div id="pdf-progress" aria-live="polite" aria-atomic="true">
+  <span class="spinner"></span>
+  <span>準備匯出 PDF…</span>
+</div>
+
+</body>
+</html>
